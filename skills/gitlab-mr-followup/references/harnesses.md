@@ -8,12 +8,14 @@ Copy the `gitlab-mr-followup/` folder into the agent's skills directory. One ski
 | Codex | `~/.agents/skills/` | `.agents/skills/` | `$gitlab-mr-followup` |
 | Cursor | `~/.cursor/skills/` | `.agents/skills/` or `.cursor/skills/` | `/gitlab-mr-followup` |
 | Devin | `~/.config/devin/skills/` | `.devin/skills/` | `@skills:gitlab-mr-followup` |
+| Kiro | `~/.kiro/skills/` | `.kiro/skills/` | `/gitlab-mr-followup` |
 | OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` | `@gitlab-mr-followup` |
 
 Notes:
 
-- Codex needs a restart to see a newly installed skill. The others usually pick it up in the running session.
-- Devin and OpenCode also read `~/.claude/skills/` and `~/.agents/skills/`. If you use several agents, install in one shared place so the skill is not listed twice.
+- Codex and Kiro need a restart to see a newly installed skill. The others usually pick it up in the running session.
+- Devin and OpenCode also read `~/.claude/skills/` and `~/.agents/skills/`. If you use several agents, install in one shared place so the skill is not listed twice. Kiro's docs list only its own `.kiro/skills/` directories, so install a copy there for Kiro.
+- In Kiro CLI, a custom agent loads skills only if its `resources` list includes them, for example `"skill://~/.kiro/skills/*/SKILL.md"`.
 - Confirm the agent lists the skill before relying on it. If it doesn't reach for the skill by itself, add the `AGENTS.md` pointer below.
 
 ## Connect GitLab

@@ -1,6 +1,6 @@
 # GitLab Duo Setup Skill
 
-An Agent Skill for Claude Code, Codex, Cursor, Devin and OpenCode users. Load
+An Agent Skill for Claude Code, Codex, Cursor, Devin, Kiro and OpenCode users. Load
 it, ask your agent to "set up GitLab Duo", and it sets up GitLab for
 agentic engineering:
 
@@ -11,7 +11,7 @@ agentic engineering:
 2. **Creates the automation that runs Fix CI/CD Pipeline on failed
    pipelines**, in every project of the group. Its description names the
    skill version, for example `Fix CI/CD Pipeline on failed pipelines
-   (gitlab-duo-setup 0.5.8)`, so you can tell it apart from automations
+   (gitlab-duo-setup 0.5.9)`, so you can tell it apart from automations
    made by hand.
 3. **Connects your agent to the GitLab MCP server**
    (`https://<host>/api/v4/mcp`) and walks you through signing in with OAuth,
@@ -103,6 +103,7 @@ Copy `skills/gitlab-duo-setup/` into your harness's skills directory:
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Cursor | `~/.cursor/skills/` | `.agents/skills/` |
 | Devin | `~/.config/devin/skills/` | `.devin/skills/` |
+| Kiro | `~/.kiro/skills/` | `.kiro/skills/` |
 | OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
 
 ```bash
@@ -118,12 +119,18 @@ Then reload your harness so it sees the new skill:
 | Codex | Restart Codex. A running session doesn't see newly installed skills. |
 | Cursor | Picks it up in the running session. If it isn't listed, restart Cursor. |
 | Devin | Picks it up without a restart. Check with `devin skills list`. |
+| Kiro | Restart Kiro. A running session doesn't see newly installed skills. In the IDE, check that it's listed in the **Agent Steering & Skills** panel. |
 | OpenCode | Picks it up in the running session. If it isn't listed, restart OpenCode. |
 
 Some harnesses read other harnesses' skill directories. Devin and OpenCode
 both also read `~/.claude/skills/` (Claude Code) and `~/.agents/skills/`
 (Codex). If you use more than one, install the skill in one shared place, so
-it isn't listed twice.
+it isn't listed twice. Kiro's docs list only its own directories, so install a
+copy in `~/.kiro/skills/` or `.kiro/skills/` for Kiro.
+
+In Kiro CLI, a custom agent loads skills only if its `resources` list
+includes them, for example `"skill://~/.kiro/skills/*/SKILL.md"`. The default
+agent doesn't need this.
 
 ## Run the skill
 
@@ -134,6 +141,7 @@ it isn't listed twice.
 | Codex | `$gitlab-duo-setup` |
 | Cursor | `/gitlab-duo-setup` |
 | Devin | `@skills:gitlab-duo-setup` |
+| Kiro | `/gitlab-duo-setup` |
 | OpenCode | `@gitlab-duo-setup` |
 
 ## Example prompts

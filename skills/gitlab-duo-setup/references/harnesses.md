@@ -91,6 +91,37 @@ fails until the server is enabled. The CLI keeps the approval and the sign-in
 per folder, so a new project folder needs both again. `cursor-agent mcp list`
 shows `GitLab: ready` when it's signed in.
 
+## Kiro
+
+**User-level**: `~/.kiro/settings/mcp.json`. **Workspace-level**:
+`.kiro/settings/mcp.json` in the repo root (committed so teammates get it;
+takes precedence over user-level when both name the same server). Don't put a
+`GitLab` entry in both: the workspace entry wins and the user-level one is
+silently ignored. Merge this entry in (it matches GitLab's MCP server docs
+for Kiro):
+
+```json
+{
+  "mcpServers": {
+    "GitLab": {
+      "type": "http",
+      "url": "https://<HOST>/api/v4/mcp"
+    }
+  }
+}
+```
+
+**Sign in**: Kiro reloads `mcp.json` when it's saved and opens the browser
+sign-in itself; there's no sign-in command. Approve in the browser, then check
+that the GitLab tools appear in Kiro's MCP server list. If they don't, restart
+Kiro.
+
+**Kiro powers**: a power's MCP servers aren't written to
+`~/.kiro/settings/mcp.json`; Kiro manages them and renames them
+`power-<power>-<server>`. If the user has a GitLab power installed, check the
+MCP server list in Kiro for one pointing at `https://<HOST>/api/v4/mcp`
+before adding a `GitLab` entry (SKILL.md, Step 4a).
+
 ## Devin
 
 **User-level**: `~/.config/devin/mcp_config.json`. **Project-level**:
@@ -196,6 +227,7 @@ gets a 400 error.
 | Codex | `http_headers = { "X-Gitlab-Enabled-Mcp-Server-Toolsets" = "<list>" }` in the `[mcp_servers.GitLab]` table (the key comes from Codex's MCP docs; GitLab's docs don't show a Codex example) |
 | Cursor | `"headers": {...}` in `mcp.json` |
 | Devin | `-H "X-Gitlab-Enabled-Mcp-Server-Toolsets: <list>"` on `devin mcp add` |
+| Kiro | `"headers": { "X-Gitlab-Enabled-Mcp-Server-Toolsets": "<list>" }` inside the `GitLab` entry in `mcp.json` |
 | OpenCode 2.x | `--header "X-Gitlab-Enabled-Mcp-Server-Toolsets=<list>"` on `opencode mcp add` |
 | OpenCode 1.x | `"headers": {...}` in the `mcp.GitLab` entry |
 

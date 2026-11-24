@@ -1,9 +1,9 @@
 ---
 name: gitlab-mr-followup
-description: Follow up a GitLab merge request until it is ready to merge. Use after pushing to a merge request, or when the user asks to check an MR, asks what is blocking it or whether it has feedback, wants GitLab Duo Code Review comments or review threads addressed, wants a failed pipeline fixed, wants a merge conflict resolved, or says "get this MR green", "get this merged" or "take it through to merge". Waits for the checks GitLab runs by itself (pipeline, Duo Code Review, Fix CI/CD Pipeline), brings their findings into the local session, fixes them, verifies on the final commit, and sets auto-merge when asked. GitLab's approval rules decide whether it merges. Works in Claude Code, Codex, Cursor, Devin and OpenCode, with the GitLab MCP server or glab.
+description: Follow up a GitLab merge request until it is ready to merge. Use after pushing to a merge request, or when the user asks to check an MR, asks what is blocking it or whether it has feedback, wants GitLab Duo Code Review comments or review threads addressed, wants a failed pipeline fixed, wants a merge conflict resolved, or says "get this MR green", "get this merged" or "take it through to merge". Waits for the checks GitLab runs by itself (pipeline, Duo Code Review, Fix CI/CD Pipeline), brings their findings into the local session, fixes them, verifies on the final commit, and sets auto-merge when asked. GitLab's approval rules decide whether it merges. Works in Claude Code, Codex, Cursor, Devin, Kiro and OpenCode, with the GitLab MCP server or glab.
 compatibility: Needs git and either the GitLab MCP server or glab (authenticated).
 metadata:
-  version: "1.3"
+  version: "1.4"
 ---
 
 # GitLab merge request follow-up

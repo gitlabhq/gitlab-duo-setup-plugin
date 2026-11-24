@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.5.9 (2026-11-24)
+
+**Added**
+
+- Kiro is a supported harness for both skills. The README and
+  `gitlab-mr-followup`'s `references/harnesses.md` give its skill folders
+  (`~/.kiro/skills/` and `.kiro/skills/`), how to call the skills
+  (`/gitlab-duo-setup`, `/gitlab-mr-followup`), and how to load them in a Kiro
+  CLI custom agent. The setup skill's `references/harnesses.md` gives the
+  Kiro MCP config (`~/.kiro/settings/mcp.json` or `.kiro/settings/mcp.json`),
+  its toolsets header, and how sign-in works.
+
+**Changed**
+
+- The `gitlab-duo-setup` description is shorter. Adding Kiro had pushed it to
+  1,028 characters, over the 1,024-character limit for Agent Skills
+  descriptions. It's now 995.
+- The Kiro MCP entry now uses `"type": "http"`, as GitLab's MCP server docs
+  do for Kiro, in place of `"transport": "http"`. Kiro reloads `mcp.json` when
+  it's saved, so the sign-in steps no longer ask for a new session.
+- The Fix CI/CD Pipeline automation description now names 0.5.9.
+- `gitlab-mr-followup` is now version 1.4.
+
+**Tested:** `gitlab-duo-setup` in Kiro, including that Kiro needs a restart
+to see a newly installed skill, and that a workspace `GitLab` MCP entry
+overrides a user-level one.
+**Not tested yet:** `gitlab-mr-followup` in Kiro.
+
 ## 0.5.8 (2026-11-24)
 
 **Changed**
