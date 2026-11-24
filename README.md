@@ -93,6 +93,29 @@ group and follows your merge requests. If you already have a GitLab MCP
 connection, from that plugin or anywhere else, the setup skill reuses it
 instead of adding a second one.
 
+### Kiro: install the power
+
+The repository is also a Kiro power, `gitlab-duo-setup`, in the Agent Plugins
+format (`plugin.json` at the root). It installs both skills in one step. In
+the Kiro IDE (1.4.236 or later for GitLab URLs):
+
+1. Open the **Powers** panel and choose **Add Custom Power**.
+2. Choose **Import power from a repository URL** and paste
+   `https://gitlab.com/gitlab-org/developer-relations/gitlab-duo-setup-plugin`.
+
+Kiro installs from the `main` branch. To update later, open the power in the
+**Powers** panel and choose **Check for updates**, then **Install updates**.
+To remove it, choose **Uninstall** there or run
+`kiro-cli powers uninstall gitlab-duo-setup`.
+
+Kiro loads the power when you mention GitLab, GitLab Duo or a merge request,
+so ask in plain words (see [Example prompts](#example-prompts)). The power
+doesn't add an MCP server itself: the setup skill adds the GitLab MCP server
+to your Kiro `mcp.json`, for your own host, and walks you through sign-in.
+
+The power isn't in Kiro's powers directory yet. Install either the power or a
+copied skill folder, not both, so the skills aren't listed twice.
+
 ### Any harness: copy the skill folder
 
 Copy `skills/gitlab-duo-setup/` into your harness's skills directory:
