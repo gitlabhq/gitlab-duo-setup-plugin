@@ -103,10 +103,19 @@ the Kiro IDE (1.4.236 or later for GitLab URLs):
 2. Choose **Import power from a repository URL** and paste
    `https://gitlab.com/gitlab-org/developer-relations/gitlab-duo-setup-plugin`.
 
-Kiro installs from the `main` branch. To update later, open the power in the
-**Powers** panel and choose **Check for updates**, then **Install updates**.
-To remove it, choose **Uninstall** there or run
-`kiro-cli powers uninstall gitlab-duo-setup`.
+In Kiro CLI, clone the repository and install the power from the folder:
+
+```bash
+git clone https://gitlab.com/gitlab-org/developer-relations/gitlab-duo-setup-plugin.git
+kiro-cli powers install ./gitlab-duo-setup-plugin
+```
+
+Then run `/powers` in a `kiro-cli chat` session to check it's installed.
+
+From a repository URL, Kiro installs from the `main` branch. To update later
+in the IDE, open the power in the **Powers** panel and choose **Check for
+updates**, then **Install updates**. To remove it, choose **Uninstall** there
+or run `kiro-cli powers uninstall gitlab-duo-setup`.
 
 Kiro loads the power when you mention GitLab, GitLab Duo or a merge request,
 so ask in plain words (see [Example prompts](#example-prompts)). The power

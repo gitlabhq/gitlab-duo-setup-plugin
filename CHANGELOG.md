@@ -31,9 +31,13 @@
 
 **Tested:** `gitlab-duo-setup` in Kiro, including that Kiro needs a restart
 to see a newly installed skill, and that a workspace `GitLab` MCP entry
-overrides a user-level one.
-**Not tested yet:** `gitlab-mr-followup` in Kiro, and installing, updating
-or uninstalling the Kiro power.
+overrides a user-level one. The Kiro power in Kiro CLI 3.5.0, installed from
+a local folder with `kiro-cli powers install`: it loads the full
+`gitlab-duo-setup` skill when you mention GitLab Duo, a setup request runs the
+skill's steps with its reference files, and the skill offers to write the
+Kiro MCP config.
+**Not tested yet:** `gitlab-mr-followup` in Kiro; installing the power from a
+repository URL, updating it, or uninstalling it.
 
 ## 0.5.8 (2026-11-24)
 
