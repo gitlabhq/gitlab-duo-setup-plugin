@@ -11,6 +11,12 @@
   CLI custom agent. The setup skill's `references/harnesses.md` gives the
   Kiro MCP config (`~/.kiro/settings/mcp.json` or `.kiro/settings/mcp.json`),
   its toolsets header, and how sign-in works.
+- The repository is now also a Kiro power, `gitlab-duo-setup`, in the Agent
+  Plugins 1.0.0 format: a `plugin.json` at the root that ships both skills.
+  Kiro users can install it from the repository URL in the Powers panel and
+  update it with **Check for updates**. It adds no MCP server of its own; the
+  setup skill still adds the GitLab MCP server for the user's host. The
+  skills' paths are unchanged, and the Claude plugin is unaffected.
 
 **Changed**
 
@@ -25,8 +31,13 @@
 
 **Tested:** `gitlab-duo-setup` in Kiro, including that Kiro needs a restart
 to see a newly installed skill, and that a workspace `GitLab` MCP entry
-overrides a user-level one.
-**Not tested yet:** `gitlab-mr-followup` in Kiro.
+overrides a user-level one. The Kiro power in Kiro CLI 3.5.0, installed from
+a local folder with `kiro-cli powers install`: it loads the full
+`gitlab-duo-setup` skill when you mention GitLab Duo, a setup request runs the
+skill's steps with its reference files, and the skill offers to write the
+Kiro MCP config.
+**Not tested yet:** `gitlab-mr-followup` in Kiro; installing the power from a
+repository URL, updating it, or uninstalling it.
 
 ## 0.5.8 (2026-11-24)
 
