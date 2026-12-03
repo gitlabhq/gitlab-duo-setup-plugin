@@ -26,6 +26,14 @@
 - The Kiro MCP entry now uses `"type": "http"`, as GitLab's MCP server docs
   do for Kiro, in place of `"transport": "http"`. Kiro reloads `mcp.json` when
   it's saved, so the sign-in steps no longer ask for a new session.
+- A new rule in `gitlab-duo-setup`: read `references/graphql.md` (and
+  `references/security.md` before Step 5) before the first GraphQL call, and
+  send its queries as written instead of writing GraphQL from memory. In a
+  Kiro run on 2026-12-03 the agent loaded only `SKILL.md`, wrote its own read
+  with fields that don't exist (`group { duoWorkflowStatusCheck }`,
+  `duoAiCatalogItems`, `featureAvailable`), and then reported the skill's
+  GraphQL as out of date. The skill's queries were valid on GitLab.com
+  19.7.0-pre. Steps 1c and 3c now name the file for every query they use.
 - The Fix CI/CD Pipeline automation description now names 0.5.10.
 - `gitlab-mr-followup` is now version 1.4.
 
@@ -37,7 +45,8 @@ a local folder with `kiro-cli powers install`: it loads the full
 skill's steps with its reference files, and the skill offers to write the
 Kiro MCP config.
 **Not tested yet:** `gitlab-mr-followup` in Kiro; installing the power from a
-repository URL, updating it, or uninstalling it.
+repository URL, updating it, or uninstalling it; whether the new GraphQL rule
+keeps Kiro on the reference file's queries.
 
 ## 0.5.9 (2026-11-25)
 
