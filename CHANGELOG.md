@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.9 (2026-11-24)
+## 0.5.10 (2026-12-03)
 
 **Added**
 
@@ -26,7 +26,7 @@
 - The Kiro MCP entry now uses `"type": "http"`, as GitLab's MCP server docs
   do for Kiro, in place of `"transport": "http"`. Kiro reloads `mcp.json` when
   it's saved, so the sign-in steps no longer ask for a new session.
-- The Fix CI/CD Pipeline automation description now names 0.5.9.
+- The Fix CI/CD Pipeline automation description now names 0.5.10.
 - `gitlab-mr-followup` is now version 1.4.
 
 **Tested:** `gitlab-duo-setup` in Kiro, including that Kiro needs a restart
@@ -38,6 +38,30 @@ skill's steps with its reference files, and the skill offers to write the
 Kiro MCP config.
 **Not tested yet:** `gitlab-mr-followup` in Kiro; installing the power from a
 repository URL, updating it, or uninstalling it.
+
+## 0.5.9 (2026-11-25)
+
+**Fixed**
+
+- The Fix CI/CD Pipeline automation now starts a session only for failed
+  pipelines from a push or a merge request (`object_attributes.source` in
+  `push`, `merge_request_event`). Before, it fired on every failed pipeline.
+  In one demo project, a schedule that ran every 15 minutes and kept failing
+  started 86 sessions in about a day, each billed as Duo Agent Platform
+  usage. Scheduled, API, trigger and multi-project pipelines, and pipelines
+  from Duo's own sessions, no longer start one. Trade-off: a scheduled
+  pipeline that fails on a healthy project gets no automatic fix.
+- Running the skill (or `scripts/automations.sh`) again adds that rule to
+  automations an earlier version created, with `aiFlowTriggerUpdate`. It
+  only changes automations whose description starts with `Fix CI/CD
+  Pipeline on failed pipelines` and whose filter has only the status rule,
+  and it never changes `active`. The script reports them as `upgraded`.
+
+**Not tested yet:** the new filter and the update on GitLab.com. The script
+was checked with `bash -n` and with stubbed GraphQL responses for an old
+automation, a new one, a custom one, a turned-off one, a filter returned as a
+string, and a project without one. The filter field and operators were
+checked against `ee/app/models/ai/flow_trigger.rb`.
 
 ## 0.5.8 (2026-11-24)
 
