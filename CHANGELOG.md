@@ -43,10 +43,12 @@ overrides a user-level one. The Kiro power in Kiro CLI 3.5.0, installed from
 a local folder with `kiro-cli powers install`: it loads the full
 `gitlab-duo-setup` skill when you mention GitLab Duo, a setup request runs the
 skill's steps with its reference files, and the skill offers to write the
-Kiro MCP config.
+Kiro MCP config. The new GraphQL rule in Kiro CLI 3.8.1: before its first
+GraphQL call Kiro read `references/graphql.md`, ran the flows read as
+written, and created the Fix CI/CD Pipeline automation with the reference
+mutation.
 **Not tested yet:** `gitlab-mr-followup` in Kiro; installing the power from a
-repository URL, updating it, or uninstalling it; whether the new GraphQL rule
-keeps Kiro on the reference file's queries.
+repository URL, updating it, or uninstalling it.
 
 ## 0.5.9 (2026-11-25)
 
