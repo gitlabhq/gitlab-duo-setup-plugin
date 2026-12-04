@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.5.10 (2026-12-03)
+
+**Added**
+
+- Kiro is a supported harness for both skills. The README and
+  `gitlab-mr-followup`'s `references/harnesses.md` give its skill folders
+  (`~/.kiro/skills/` and `.kiro/skills/`), how to call the skills
+  (`/gitlab-duo-setup`, `/gitlab-mr-followup`), and how to load them in a Kiro
+  CLI custom agent. The setup skill's `references/harnesses.md` gives the
+  Kiro MCP config (`~/.kiro/settings/mcp.json` or `.kiro/settings/mcp.json`),
+  its toolsets header, and how sign-in works.
+- The repository is now also a Kiro power, `gitlab-duo-setup`, in the Agent
+  Plugins 1.0.0 format: a `plugin.json` at the root that ships both skills.
+  Kiro users can install it from the repository URL in the Powers panel and
+  update it with **Check for updates**. It adds no MCP server of its own; the
+  setup skill still adds the GitLab MCP server for the user's host. The
+  skills' paths are unchanged, and the Claude plugin is unaffected.
+
+**Changed**
+
+- The `gitlab-duo-setup` description is shorter. Adding Kiro had pushed it to
+  1,028 characters, over the 1,024-character limit for Agent Skills
+  descriptions. It's now 995.
+- The Kiro MCP entry now uses `"type": "http"`, as GitLab's MCP server docs
+  do for Kiro, in place of `"transport": "http"`. Kiro reloads `mcp.json` when
+  it's saved, so the sign-in steps no longer ask for a new session.
+- A new rule in `gitlab-duo-setup`: read `references/graphql.md` (and
+  `references/security.md` before Step 5) before the first GraphQL call, and
+  send its queries as written instead of writing GraphQL from memory. In a
+  Kiro run on 2026-12-03 the agent loaded only `SKILL.md`, wrote its own read
+  with fields that don't exist (`group { duoWorkflowStatusCheck }`,
+  `duoAiCatalogItems`, `featureAvailable`), and then reported the skill's
+  GraphQL as out of date. The skill's queries were valid on GitLab.com
+  19.7.0-pre. Steps 1c and 3c now name the file for every query they use.
+- The Fix CI/CD Pipeline automation description now names 0.5.10.
+- `gitlab-mr-followup` is now version 1.4.
+
+**Tested:** `gitlab-duo-setup` in Kiro, including that Kiro needs a restart
+to see a newly installed skill, and that a workspace `GitLab` MCP entry
+overrides a user-level one. The Kiro power in Kiro CLI 3.5.0, installed from
+a local folder with `kiro-cli powers install`: it loads the full
+`gitlab-duo-setup` skill when you mention GitLab Duo, a setup request runs the
+skill's steps with its reference files, and the skill offers to write the
+Kiro MCP config. The new GraphQL rule in Kiro CLI 3.8.1: before its first
+GraphQL call Kiro read `references/graphql.md`, ran the flows read as
+written, and created the Fix CI/CD Pipeline automation with the reference
+mutation.
+**Not tested yet:** `gitlab-mr-followup` in Kiro; installing the power from a
+repository URL, updating it, or uninstalling it.
+
 ## 0.5.9 (2026-11-25)
 
 **Fixed**

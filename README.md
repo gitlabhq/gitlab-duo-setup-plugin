@@ -1,6 +1,6 @@
 # GitLab Duo Setup Skill
 
-An Agent Skill for Claude Code, Codex, Cursor, Devin and OpenCode users. Load
+An Agent Skill for Claude Code, Codex, Cursor, Devin, Kiro and OpenCode users. Load
 it, ask your agent to "set up GitLab Duo", and it sets up GitLab for
 agentic engineering:
 
@@ -13,7 +13,7 @@ agentic engineering:
    a merge request start it, so a scheduled pipeline that keeps failing
    doesn't start a new session on every run. Its description names the
    skill version, for example `Fix CI/CD Pipeline on failed pipelines
-   (gitlab-duo-setup 0.5.9)`, so you can tell it apart from automations
+   (gitlab-duo-setup 0.5.10)`, so you can tell it apart from automations
    made by hand. Running the skill again adds the push-and-MR-only rule to
    automations an earlier version created.
 3. **Connects your agent to the GitLab MCP server**
@@ -96,6 +96,38 @@ group and follows your merge requests. If you already have a GitLab MCP
 connection, from that plugin or anywhere else, the setup skill reuses it
 instead of adding a second one.
 
+### Kiro: install the power
+
+The repository is also a Kiro power, `gitlab-duo-setup`, in the Agent Plugins
+format (`plugin.json` at the root). It installs both skills in one step. In
+the Kiro IDE (1.4.236 or later for GitLab URLs):
+
+1. Open the **Powers** panel and choose **Add Custom Power**.
+2. Choose **Import power from a repository URL** and paste
+   `https://gitlab.com/gitlab-org/developer-relations/gitlab-duo-setup-plugin`.
+
+In Kiro CLI, clone the repository and install the power from the folder:
+
+```bash
+git clone https://gitlab.com/gitlab-org/developer-relations/gitlab-duo-setup-plugin.git
+kiro-cli powers install ./gitlab-duo-setup-plugin
+```
+
+Then run `/powers` in a `kiro-cli chat` session to check it's installed.
+
+From a repository URL, Kiro installs from the `main` branch. To update later
+in the IDE, open the power in the **Powers** panel and choose **Check for
+updates**, then **Install updates**. To remove it, choose **Uninstall** there
+or run `kiro-cli powers uninstall gitlab-duo-setup`.
+
+Kiro loads the power when you mention GitLab, GitLab Duo or a merge request,
+so ask in plain words (see [Example prompts](#example-prompts)). The power
+doesn't add an MCP server itself: the setup skill adds the GitLab MCP server
+to your Kiro `mcp.json`, for your own host, and walks you through sign-in.
+
+The power isn't in Kiro's powers directory yet. Install either the power or a
+copied skill folder, not both, so the skills aren't listed twice.
+
 ### Any harness: copy the skill folder
 
 Copy `skills/gitlab-duo-setup/` into your harness's skills directory:
@@ -106,6 +138,7 @@ Copy `skills/gitlab-duo-setup/` into your harness's skills directory:
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Cursor | `~/.cursor/skills/` | `.agents/skills/` |
 | Devin | `~/.config/devin/skills/` | `.devin/skills/` |
+| Kiro | `~/.kiro/skills/` | `.kiro/skills/` |
 | OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
 
 ```bash
@@ -121,12 +154,18 @@ Then reload your harness so it sees the new skill:
 | Codex | Restart Codex. A running session doesn't see newly installed skills. |
 | Cursor | Picks it up in the running session. If it isn't listed, restart Cursor. |
 | Devin | Picks it up without a restart. Check with `devin skills list`. |
+| Kiro | Restart Kiro. A running session doesn't see newly installed skills. In the IDE, check that it's listed in the **Agent Steering & Skills** panel. |
 | OpenCode | Picks it up in the running session. If it isn't listed, restart OpenCode. |
 
 Some harnesses read other harnesses' skill directories. Devin and OpenCode
 both also read `~/.claude/skills/` (Claude Code) and `~/.agents/skills/`
 (Codex). If you use more than one, install the skill in one shared place, so
-it isn't listed twice.
+it isn't listed twice. Kiro's docs list only its own directories, so install a
+copy in `~/.kiro/skills/` or `.kiro/skills/` for Kiro.
+
+In Kiro CLI, a custom agent loads skills only if its `resources` list
+includes them, for example `"skill://~/.kiro/skills/*/SKILL.md"`. The default
+agent doesn't need this.
 
 ## Run the skill
 
@@ -137,6 +176,7 @@ it isn't listed twice.
 | Codex | `$gitlab-duo-setup` |
 | Cursor | `/gitlab-duo-setup` |
 | Devin | `@skills:gitlab-duo-setup` |
+| Kiro | `/gitlab-duo-setup` |
 | OpenCode | `@gitlab-duo-setup` |
 
 ## Example prompts

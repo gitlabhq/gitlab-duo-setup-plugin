@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gitlab-duo-setup",
+  "version": "0.5.10",
+  "description": "Turns on GitLab Duo Code Review and Fix CI/CD Pipeline for your group, connects the GitLab MCP server, and follows your merge requests through review and pipeline fixes. Works on GitLab.com, Self-Managed and Dedicated.",
+  "author": {
+    "name": "GitLab",
+    "url": "https://about.gitlab.com"
+  },
+  "homepage": "https://gitlab.com/gitlab-org/developer-relations/gitlab-duo-setup-plugin",
+  "repository": "https://gitlab.com/gitlab-org/developer-relations/gitlab-duo-setup-plugin",
+  "license": "MIT",
+  "keywords": [
+    "gitlab",
+    "gitlab duo",
+    "duo agent platform",
+    "duo code review",
+    "fix ci/cd pipeline",
+    "merge request",
+    "glab"
+  ]
+}
