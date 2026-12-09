@@ -29,10 +29,6 @@ toolsets header unless the user asks for an opt-in toolset. See
 ## Claude Code
 
 **User-level**: check first with `claude mcp list` and `claude mcp get GitLab`.
-Look for any entry whose URL is `https://<HOST>/api/v4/mcp`, whatever its
-name: plugin servers show as `plugin:<plugin>:<server>` (the GitLab plugin's is
-`plugin:gitlab:gitlab`) and claude.ai connectors start with `claude.ai`. If one
-**User-level**: check first with `claude mcp list` and `claude mcp get GitLab`.
 Look for any entry whose URL is `https://<HOST>/api/v4/mcp`, and match on the
 URL, not the name. Plugin servers show as `plugin:<plugin>:<server>` (the
 GitLab plugin's is `plugin:gitlab:gitlab`) and claude.ai connectors start with
