@@ -53,7 +53,7 @@ say() { printf '%-60s %s\n' "$1" "$2"; }
 # Only pipelines from a push or a merge request start a session: a scheduled pipeline that
 # keeps failing would otherwise start a new session on every run, and API, trigger and
 # Duo's own session pipelines (source duo_workflow) are left out for the same reason.
-DESC="Fix CI/CD Pipeline on failed pipelines (gitlab-duo-setup 0.5.10)"
+DESC="Fix CI/CD Pipeline on failed pipelines (gitlab-duo-setup 0.5.11)"
 DESC_PREFIX="Fix CI/CD Pipeline on failed pipelines"
 FILTER='{"pipeline_hooks":{"match":"all","rules":[{"field":"object_attributes.status","operator":"eq","value":"failed"},{"field":"object_attributes.source","operator":"in","value":["push","merge_request_event"]}]}}'
 

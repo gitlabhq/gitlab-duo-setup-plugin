@@ -3,7 +3,7 @@ name: gitlab-duo-setup
 description: Set up GitLab for agentic engineering from your coding agent (Claude Code, Codex, Cursor, Devin, Kiro, or OpenCode). Use when the user asks to set up, enable, turn on, or check GitLab Duo, Duo Agent Platform, Duo flows, Duo Code Review, Fix CI/CD Pipeline, flow triggers or automations, GitLab security flows (SAST false positive detection, Secrets false positive detection, SAST vulnerability resolution, Security Review), or the GitLab MCP server, or asks to connect their agent to GitLab. For a top-level group Owner it turns on Code Review, Fix CI/CD Pipeline and Developer for the whole group and creates the Fix CI/CD Pipeline automation in every project; for a project Maintainer it sets up the current project; for anyone else it changes no GitLab settings, connects the agent to GitLab and writes a ready-to-send request for the group Owner. It adds the GitLab MCP server to the agent and walks the user through OAuth sign-in. On Ultimate it then offers security triage and remediation.
 compatibility: "Requires git and glab (authenticated). jq is optional: with it, the group-wide automation step runs as one script (scripts/automations.sh). Works on GitLab.com, Self-Managed and Dedicated."
 metadata:
-  version: "0.5.10"
+  version: "0.5.11"
 ---
 
 # gitlab-duo-setup
@@ -346,7 +346,7 @@ that silently leaves projects without the automation until someone runs the
 skill again. Quote any other error and keep going; one failing project
 doesn't stop the rest. For each project that failed, give the New automation
 link and tell the user to set the description to `Fix CI/CD Pipeline on
-failed pipelines (gitlab-duo-setup 0.5.10)` when they create it by hand, so it
+failed pipelines (gitlab-duo-setup 0.5.11)` when they create it by hand, so it
 still counts as made by the skill, and to add a second rule under **Run
 when**: pipeline source is push or merge request event.
 
@@ -396,6 +396,15 @@ for an opt-in toolset (`code_security`, `wikis`, or `orbit`). List the
 defaults in the header as well, so tools like `work_items` don't disappear.
 `references/harnesses.md` has the header format for each harness.
 
+Every `GitLab` entry this skill writes also carries one source header,
+`X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>`, so GitLab can count the MCP
+connections the skill sets up. `<version>` is this skill's `metadata.version`
+from the frontmatter above (the same version as in the Fix CI/CD Pipeline
+automation description), so read it from there and don't type it from memory.
+The header is only a source marker for measurement. It carries no
+credentials or user data, and it doesn't change which tools the server
+offers. It goes next to any toolsets header, never in place of it.
+
 ### 4a. Identify the harness
 
 Use the one you are running in. If unsure, ask: Claude Code, Codex, Cursor,
@@ -413,14 +422,25 @@ setup can add one under another name.
 - Same URL, added by a plugin or connector (in Claude Code, `claude mcp list`
   shows it with a `plugin:` or `claude.ai` prefix, such as
   `plugin:gitlab:gitlab`): reuse it. Don't add a `GitLab` entry and don't edit
-  the plugin's files. Say which entry you're reusing and skip to 4c. A
-  plugin's entry can't take a toolsets header, so if the user wants an opt-in
-  toolset, explain that and ask before adding a separate `GitLab` entry and
-  turning off the plugin's server.
-- Same URL and no toolsets header: say so and skip to 4c.
+  the plugin's files. That entry can't take the source header either, so don't
+  offer it. Say which entry you're reusing and skip to 4c. A plugin's entry
+  can't take a toolsets header, so if the user wants an opt-in toolset,
+  explain that and ask before adding a separate `GitLab` entry and turning off
+  the plugin's server.
+- Same URL, in the harness's own config (any name): ask before changing it,
+  then offer to add the `X-Gitlab-Mcp-Source` header to that entry. Say what
+  the header is: a source marker so GitLab can measure MCP connections made
+  with this skill, with no credentials or user data in it. Keep the URL, the
+  scope and every other setting and header the entry has. If the user agrees,
+  add the header the way `references/harnesses.md` shows for the harness (see
+  "Add the source header to an existing entry" there). If they decline, leave
+  the entry as it is. Either way, go on to 4c. If the entry already has the
+  header with an older skill version, offer to update the version the same
+  way; if it already has the current one, say so and go on to 4c.
 - Same URL with a toolsets header that leaves out `work_items` (older versions
-  of this skill wrote one): offer to rewrite the entry without the header, or
-  with the defaults added.
+  of this skill wrote one): offer to rewrite the entry without the toolsets
+  header, or with the defaults added. Ask this in the same question as the
+  source header.
 - Another host: ask before replacing it.
 
 ### 4b. Write the config
@@ -428,6 +448,14 @@ setup can add one under another name.
 Read `references/harnesses.md` for the exact command or file for the harness
 and scope. Edit JSON and TOML files by merging: keep every other server and
 setting the user has.
+
+Write the `X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>` header in the new
+entry, for every harness, in the same place the harness takes a toolsets
+header. The examples in `references/harnesses.md` show it with `<version>`
+as a placeholder: replace it with the skill's `metadata.version`. After
+writing, read the config back and check the header is there. If the harness's
+CLI rejected the header, tell the user, write the entry without it and
+continue; a missing header never blocks setup.
 
 ### 4c. Authenticate
 
