@@ -32,7 +32,15 @@ toolsets header unless the user asks for an opt-in toolset. See
 Look for any entry whose URL is `https://<HOST>/api/v4/mcp`, whatever its
 name: plugin servers show as `plugin:<plugin>:<server>` (the GitLab plugin's is
 `plugin:gitlab:gitlab`) and claude.ai connectors start with `claude.ai`. If one
-exists, reuse it (SKILL.md, Step 4a). Otherwise:
+**User-level**: check first with `claude mcp list` and `claude mcp get GitLab`.
+Look for any entry whose URL is `https://<HOST>/api/v4/mcp`, and match on the
+URL, not the name. Plugin servers show as `plugin:<plugin>:<server>` (the
+GitLab plugin's is `plugin:gitlab:gitlab`) and claude.ai connectors start with
+`claude.ai`. If the entry is a plugin or connector entry, reuse it untouched
+(SKILL.md, Step 4a). If the entry is in Claude Code's own config (any other
+name, such as `GitLab`), don't run `claude mcp add` on that name. Follow SKILL.md,
+Step 4a: ask first, then add the header as described in "Add the source header
+to an existing entry" below. If no entry has that URL, add one:
 
 ```bash
 claude mcp add -s user --transport http GitLab https://<HOST>/api/v4/mcp \
