@@ -9,8 +9,17 @@ directly; no extra tools are needed.
 
 ```
 URL:     https://<HOST>/api/v4/mcp
-Header:  none (the server's default toolsets)
+Header:  X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>
+         (no toolsets header: the server's default toolsets)
 ```
+
+`<version>` is the skill's `metadata.version` (in `SKILL.md`'s frontmatter,
+the same version as in the Fix CI/CD Pipeline automation description). Replace
+it in every example below. `X-Gitlab-Mcp-Source` is only a source marker, so
+GitLab can count the MCP connections this skill sets up. It carries no
+credentials or user data and doesn't change the tools the server offers. It
+goes in every `GitLab` entry the skill writes, whatever the harness, and next
+to a toolsets header when there is one.
 
 The defaults are `core`, `merge_requests`, `work_items`, `repository` and
 `ci`, plus `duo_agent_platform` when the user has Duo Agent Platform. Send no
@@ -20,13 +29,18 @@ toolsets header unless the user asks for an opt-in toolset. See
 ## Claude Code
 
 **User-level**: check first with `claude mcp list` and `claude mcp get GitLab`.
-Look for any entry whose URL is `https://<HOST>/api/v4/mcp`, whatever its
-name: plugin servers show as `plugin:<plugin>:<server>` (the GitLab plugin's is
-`plugin:gitlab:gitlab`) and claude.ai connectors start with `claude.ai`. If one
-exists, reuse it (SKILL.md, Step 4a). Otherwise:
+Look for any entry whose URL is `https://<HOST>/api/v4/mcp`, and match on the
+URL, not the name. Plugin servers show as `plugin:<plugin>:<server>` (the
+GitLab plugin's is `plugin:gitlab:gitlab`) and claude.ai connectors start with
+`claude.ai`. If the entry is a plugin or connector entry, reuse it untouched
+(SKILL.md, Step 4a). If the entry is in Claude Code's own config (any other
+name, such as `GitLab`), don't run `claude mcp add` on that name. Follow SKILL.md,
+Step 4a: ask first, then add the header as described in "Add the source header
+to an existing entry" below. If no entry has that URL, add one:
 
 ```bash
-claude mcp add -s user --transport http GitLab https://<HOST>/api/v4/mcp
+claude mcp add -s user --transport http GitLab https://<HOST>/api/v4/mcp \
+  --header "X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>"
 ```
 
 Always pass `-s user`. Without it, the server is added at `local` scope, which
@@ -42,7 +56,10 @@ instructions created `local` entries. If `claude mcp list` shows a `local`
   "mcpServers": {
     "GitLab": {
       "type": "http",
-      "url": "https://<HOST>/api/v4/mcp"
+      "url": "https://<HOST>/api/v4/mcp",
+      "headers": {
+        "X-Gitlab-Mcp-Source": "gitlab-duo-setup/<version>"
+      }
     }
   }
 }
@@ -61,7 +78,11 @@ append if absent:
 ```toml
 [mcp_servers.GitLab]
 url = "https://<HOST>/api/v4/mcp"
+http_headers = { "X-Gitlab-Mcp-Source" = "gitlab-duo-setup/<version>" }
 ```
+
+`http_headers` is the key from Codex's MCP docs; GitLab's docs don't show a
+Codex example.
 
 Older Codex versions also need `rmcp_client = true` under `[features]`.
 
@@ -76,7 +97,10 @@ Merge this entry in. Unlike Claude Code, it has no `type` field:
 {
   "mcpServers": {
     "GitLab": {
-      "url": "https://<HOST>/api/v4/mcp"
+      "url": "https://<HOST>/api/v4/mcp",
+      "headers": {
+        "X-Gitlab-Mcp-Source": "gitlab-duo-setup/<version>"
+      }
     }
   }
 }
@@ -105,7 +129,10 @@ for Kiro):
   "mcpServers": {
     "GitLab": {
       "type": "http",
-      "url": "https://<HOST>/api/v4/mcp"
+      "url": "https://<HOST>/api/v4/mcp",
+      "headers": {
+        "X-Gitlab-Mcp-Source": "gitlab-duo-setup/<version>"
+      }
     }
   }
 }
@@ -137,7 +164,8 @@ config.
 `devin mcp add` defaults to `local` scope, so always pass `-s`:
 
 ```bash
-devin mcp add -s user --transport http GitLab https://<HOST>/api/v4/mcp
+devin mcp add -s user --transport http GitLab https://<HOST>/api/v4/mcp \
+  -H "X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>"
 ```
 
 Use `-s project` for `.devin/mcp_config.json`.
@@ -158,7 +186,8 @@ config and keeps other servers.
 - **User-level**: `~/.config/opencode/opencode.json`:
 
   ```bash
-  opencode mcp add GitLab --global --url https://<HOST>/api/v4/mcp
+  opencode mcp add GitLab --global --url https://<HOST>/api/v4/mcp \
+    --header "X-Gitlab-Mcp-Source=gitlab-duo-setup/<version>"
   ```
 
 - **Project-level**: the same command without `--global`, which writes the
@@ -174,7 +203,10 @@ entry lands under `mcp.servers`:
     "servers": {
       "GitLab": {
         "type": "remote",
-        "url": "https://<HOST>/api/v4/mcp"
+        "url": "https://<HOST>/api/v4/mcp",
+        "headers": {
+          "X-Gitlab-Mcp-Source": "gitlab-duo-setup/<version>"
+        }
       }
     }
   }
@@ -193,6 +225,9 @@ project's `opencode.json`. A new file starts with
     "GitLab": {
       "type": "remote",
       "url": "https://<HOST>/api/v4/mcp",
+      "headers": {
+        "X-Gitlab-Mcp-Source": "gitlab-duo-setup/<version>"
+      },
       "enabled": true
     }
   }
@@ -207,10 +242,36 @@ OpenCode → GitLab → sign in), approve in the browser, then check
 `opencode mcp list` shows GitLab connected. Restart OpenCode if the tools
 don't appear.
 
+## Add the source header to an existing entry
+
+When a `GitLab` entry already points at `https://<HOST>/api/v4/mcp` in the
+harness's own config and the user agrees (SKILL.md, Step 4a), add
+`X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>` to it. Keep the URL, the
+scope and every other setting and header (a toolsets header, for example).
+Never touch a plugin's or connector's entry.
+
+- **Config files** (Claude Code project-level `.mcp.json`, Codex, Cursor,
+  Kiro, OpenCode, Devin): read the file and add the header to the `GitLab`
+  entry's `headers` object (Codex: `http_headers` table), creating it if it's
+  missing. Edit only that entry. Use the file paths in the harness's section
+  above.
+- **Claude Code user or local scope**: the entry lives in `~/.claude.json`,
+  which holds much more than MCP servers, so don't edit it by hand. Run
+  `claude mcp get GitLab` to see the scope and every header, then
+  `claude mcp remove GitLab -s <scope>` and `claude mcp add` again with the same
+  scope, the same URL, every existing `--header`, and the new one. The
+  sign-in may need repeating (SKILL.md, Step 4c).
+- If a header named `X-Gitlab-Mcp-Source` is already there with another
+  version, replace its value. Don't add a second one.
+
+After the change, read the config back (or run the harness's `mcp get` /
+`mcp list`) and check the header is there.
+
 ## Opt-in toolsets
 
-Add a header only if the user asks for an opt-in toolset: `code_security`
-(which has tools only on Ultimate), `wikis` or `orbit`. Once the header is
+Add a toolsets header only if the user asks for an opt-in toolset:
+`code_security` (which has tools only on Ultimate), `wikis` or `orbit`. Keep
+the `X-Gitlab-Mcp-Source` header next to it. Once the toolsets header is
 set, the server limits itself to the toolsets named in it, so list the
 defaults as well:
 
@@ -223,7 +284,7 @@ gets a 400 error.
 
 | Harness | How to send the header |
 |---|---|
-| Claude Code | `--header "X-Gitlab-Enabled-Mcp-Server-Toolsets: <list>"` on `claude mcp add`, or `"headers": {...}` in `.mcp.json` |
+| Claude Code | `--header "X-Gitlab-Enabled-Mcp-Server-Toolsets: <list>"` on `claude mcp add` (a second `--header`, next to the source header), or in the `"headers": {...}` object in `.mcp.json` |
 | Codex | `http_headers = { "X-Gitlab-Enabled-Mcp-Server-Toolsets" = "<list>" }` in the `[mcp_servers.GitLab]` table (the key comes from Codex's MCP docs; GitLab's docs don't show a Codex example) |
 | Cursor | `"headers": {...}` in `mcp.json` |
 | Devin | `-H "X-Gitlab-Enabled-Mcp-Server-Toolsets: <list>"` on `devin mcp add` |
@@ -236,6 +297,7 @@ gets a 400 error.
 | Symptom | Cause and fix |
 |---|---|
 | No GitLab tools after sign-in | The harness hasn't reloaded. Restart it. |
+| Not sure the source header was sent | Read the config back, or run `claude mcp get GitLab` / `devin mcp get GitLab` / `opencode mcp list`, and look for `X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>`. It's a source marker only; the server works the same without it. Add it with "Add the source header to an existing entry" above. |
 | Two `GitLab` servers, duplicate tools | Configured at user and project level, or alongside a marketplace plugin. Remove one. |
 | Claude Code uses an old `GitLab` config | A `local` scope entry overrides the `user` one. Check `claude mcp list`, then `claude mcp remove GitLab -s local`. |
 | 403 at sign-in, or "MCP server not enabled for any of your groups" | MCP client access is off for the top-level group. A group Owner opens `https://<HOST>/groups/<GROUP>/-/edit#js-permissions-settings` and checks MCP client access > Allow connection to GitLab. The result is cached for up to an hour. On Self-Managed and Dedicated, an admin turns it on for the instance. |

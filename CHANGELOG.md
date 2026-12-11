@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.5.11 (2026-12-09)
+
+**Added**
+
+- Every `GitLab` MCP entry the skill writes now carries the HTTP header
+  `X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>`, for Claude Code, Codex,
+  Cursor, Devin, Kiro and OpenCode (2.x and 1.x), in each harness's own config
+  format. GitLab uses it to count the MCP connections this skill sets up (the
+  server side is tracked in
+  https://gitlab.com/gitlab-org/gitlab/-/work_items/642062 and
+  https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273699). The header is
+  only a source marker for measurement. It carries no credentials or user
+  data, and it doesn't change which tools the server offers. `<version>` is the
+  skill's `metadata.version`, the same version as in the Fix CI/CD Pipeline
+  automation description.
+- `references/harnesses.md` has a new section, "Add the source header to an
+  existing entry", and a troubleshooting row for checking the header.
+
+**Changed**
+
+- When a `GitLab` MCP entry already exists in the harness's own config, Step 4a
+  no longer skips straight to authentication. It asks first, then adds the
+  header to that entry and keeps every other setting and header. If the user
+  declines, the entry stays as it is. Either way the skill goes on to 4c. An
+  entry from a plugin or connector (such as `plugin:gitlab:gitlab`) is still
+  reused as it is: those entries can't take the header.
+- The Fix CI/CD Pipeline automation description now names 0.5.11.
+
+**Not automated yet:** the skill doesn't add the header to MCP entries that a
+plugin or connector manages. Adding it to an existing Claude Code user-scope
+entry means removing and re-adding the entry with `claude mcp`, which can
+need a new sign-in.
+
+**Tested:** not yet in a live harness. Checked that the version appears
+consistently in `SKILL.md`, both plugin manifests, `scripts/automations.sh`,
+`references/graphql.md` and the README, and that `automations.sh` still
+passes `bash -n`.
+
 ## 0.5.10 (2026-12-03)
 
 **Added**

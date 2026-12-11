@@ -13,12 +13,16 @@ agentic engineering:
    a merge request start it, so a scheduled pipeline that keeps failing
    doesn't start a new session on every run. Its description names the
    skill version, for example `Fix CI/CD Pipeline on failed pipelines
-   (gitlab-duo-setup 0.5.10)`, so you can tell it apart from automations
+   (gitlab-duo-setup 0.5.11)`, so you can tell it apart from automations
    made by hand. Running the skill again adds the push-and-MR-only rule to
    automations an earlier version created.
 3. **Connects your agent to the GitLab MCP server**
    (`https://<host>/api/v4/mcp`) and walks you through signing in with OAuth,
-   so your agent can read what the flows found and act on it.
+   so your agent can read what the flows found and act on it. The entry
+   includes an `X-Gitlab-Mcp-Source: gitlab-duo-setup/<version>` header, which
+   GitLab uses only to count connections made with this skill. It carries no
+   credentials or user data. If you already have a GitLab entry, the skill
+   asks before adding the header to it.
 
 On Ultimate, once that works, it asks one more question: whether to add
 security triage and remediation (SAST false positive detection and agentic

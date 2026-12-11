@@ -211,7 +211,7 @@ glab api graphql -H "Content-Type: application/json" --input - <<'EOF'
   "variables": {
     "input": {
       "projectPath": "<path_with_namespace>",
-      "description": "Fix CI/CD Pipeline on failed pipelines (gitlab-duo-setup 0.5.10)",
+      "description": "Fix CI/CD Pipeline on failed pipelines (gitlab-duo-setup 0.5.11)",
       "eventTypes": [3],
       "aiCatalogItemConsumerId": "gid://gitlab/Ai::Catalog::ItemConsumer/<project consumer id>",
       "filter": {
@@ -272,7 +272,7 @@ glab api graphql -H "Content-Type: application/json" --input - <<'EOF'
   "variables": {
     "input": {
       "id": "<automation id>",
-      "description": "Fix CI/CD Pipeline on failed pipelines (gitlab-duo-setup 0.5.10)",
+      "description": "Fix CI/CD Pipeline on failed pipelines (gitlab-duo-setup 0.5.11)",
       "filter": {
         "pipeline_hooks": {
           "match": "all",
